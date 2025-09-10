@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenSip Cafe | Eco-Friendly Coffee & Eatery</title>
+    <meta name="description" content="Enjoy ethically sourced coffee and plant-based cuisine in our eco-conscious space">
+    
+    <!-- Preload critical resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2a9d8f',
+                        secondary: '#e9c46a',
+                        accent: '#e76f51',
+                        dark: '#264653',
+                        light: '#f8f9fa',
+                        success: '#10b981'
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-light">
+    <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 bg-white z-[9999] flex items-center justify-center transition-opacity duration-500">
+        <div class="text-center">
+            <div class="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+            <p class="text-dark font-semibold">GreenSip Cafe</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-glass fixed w-full top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center logo">
+                    <i class="fas fa-leaf text-white"></i>
+                </div>
+                <span class="text-xl font-bold text-dark brand-name">GreenSip Cafe</span>
+            </div>
+
+            <div class="hidden md:flex space-x-8">
+                <a href="#" class="text-dark hover:text-primary transition nav-link">Home</a>
+                <a href="#menu" class="text-dark hover:text-primary transition nav-link">Menu</a>
+                <a href="#about" class="text-dark hover:text-primary transition nav-link">About</a>
+                <a href="#sustainability" class="text-dark hover:text-primary transition nav-link">Sustainability</a>
+                <a href="#contact" class="text-dark hover:text-primary transition nav-link">Contact</a>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <button class="px-4 py-2 bg-primary text-white rounded-lg font-bold hover:bg-[#23857a] transition reserve-btn">
+                    Reserve Table
+                </button>
+                
+                <button id="mobile-menu-btn" class="md:hidden">
+                    <i class="fas fa-bars text-xl text-dark"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container mx-auto px-4 text-center text-white">
+            <h1 class="hero-title">Sip Sustainably</h1>
+            <p class="hero-subtitle">Enjoy ethically sourced coffee and plant-based cuisine in our eco-conscious space</p>
+            <div class="hero-buttons">
+                <button class="cta-primary" id="view-menu-btn">View Our Menu</button>
+                <button class="cta-secondary" id="book-table-btn">Book a Table</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1147&q=80" alt="Cafe Interior" class="rounded-lg shadow-lg about-image">
+                </div>
+                <div class="md:w-1/2 md:pl-12">
+                    <h2 class="section-title">Our Story</h2>
+                    <p class="text-lg mb-4">Founded in 2018, GreenSip Cafe was born from a passion for great coffee and a commitment to environmental stewardship. We believe you shouldn't have to choose between quality and sustainability.</p>
+                    <p class="text-lg mb-6">Our ingredients are locally sourced, organic, and plant-based. Our packaging is compostable, and our space is powered by renewable energy.</p>
+                    <div class="eco-features">
+                        <div class="eco-feature">
+                            <div class="eco-icon">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <span class="eco-text">100% Plant-Based</span>
+                        </div>
+                        <div class="eco-feature">
+                            <div class="eco-icon">
+                                <i class="fas fa-recycle"></i>
+                            </div>
+                            <span class="eco-text">Zero Waste Goal</span>
+                        </div>
+                        <div class="eco-feature">
+                            <div class="eco-icon">
+                                <i class="fas fa-sun"></i>
+                            </div>
+                            <span class="eco-text">Solar Powered</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-16 bg-light">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title">Our Menu</h2>
+            <p class="section-subtitle">Delicious plant-based options for every taste</p>
+            
+            <div class="menu-container">
+                <!-- Coffee -->
+                <div class="menu-card">
+                    <div class="menu-card-header">
+                        <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Specialty Coffee">
+                        <div class="menu-badge eco">
+                            <i class="fas fa-leaf mr-1"></i> Eco-Friendly
+                        </div>
+                    </div>
+                    <div class="menu-card-body">
+                        <h3 class="menu-category">Specialty Coffee</h3>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4 class="menu-item-name">Ethiopian Pour Over</h4>
+                                    <p class="menu-item-desc">Single origin, light roast</p>
+                                </div>
+                                <span class="menu-item-price">$5.50</span>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4 class="menu-item-name">Oat Milk Latte</h4>
+                                    <p class="menu-item-desc">Creamy and sustainable</p>
+                                </div>
+                                <span class="menu-item-price">$6.00</span>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4 class="menu-item-name">Cold Brew</h4>
+                                    <p class="menu-item-desc">Slow-steeped for 18 hours</p>
+                                </div>
+                                <span class="menu-item-price">$5.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Food -->
+                <div class="menu-card">
+                    <div class="menu-card-header">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1160&q=80" alt="Plant-Based Food">
+                        <div class="menu-badge plant-based">
+                            <i class="fas fa-leaf mr-1"></i> Plant-Based
+                        </div>
+                    </div>
+                    <div class="menu-card-body">
+                        <h3 class="menu-category">Food & Pastries</h3>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4 class="menu-item-name">Avocado Toast</h4>
+                                    <p class="menu-item-desc">Sourdough, heirloom tomatoes</p>
+                                </div>
+                                <span class="menu-item-price">$10.50</span>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4 class="menu-item-name">Acai Bowl</h4>
+                                    <p class="menu-item-desc">Topped with seasonal fruit</p>
+                                </div>
+                                <span class="menu-item-price">$9.50</span>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4 class="menu-item-name">Vegan Croissant</h4>
+                                    <p class="menu-item-desc">Freshly baked daily</p>
+                                </div>
+                                <span class="menu-item-price">$4.50</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Specials -->
+                <div class="menu-card">
+                    <div class="menu-card-header">
+                        <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Seasonal Specials">
+                        <div class="menu-badge seasonal">
+                            <i class="fas fa-star mr-1"></i> Seasonal
+                        </div>
+                    </div>
+                    <div class="menu-card-body">
+                        <h3 class="menu-category">Seasonal Specials</h3>
+                        <div class="menu-items">
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4 class="menu-item-name">Pumpkin Spice Latte</h4>
+                                    <p class="menu-item-desc">With house-made syrup</p>
+                                </div>
+                                <span class="menu-item-price">$6.50</span>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4 class="menu-item-name">Apple Cinnamon Muffin</h4>
+                                    <p class="menu-item-desc">Vegan & gluten-free option</p>
+                                </div>
+                                <span class="menu-item-price">$4.00</span>
+                            </div>
+                            <div class="menu-item">
+                                <div class="menu-item-info">
+                                    <h4 class="menu-item-name">Harvest Grain Bowl</h4>
+                                    <p class="menu-item-desc">Roasted squash, quinoa, kale</p>
+                                </div>
+                                <span class="menu-item-price">$12.50</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="btn-outline" id="full-menu-btn">View Full Menu</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustainability Section -->
+    <section id="sustainability" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title">Our Sustainability Practices</h2>
+            <p class="section-subtitle">Committed to reducing our environmental footprint</p>
+            
+            <div class="counters-grid">
+                <div class="counter-item">
+                    <div class="counter-icon">
+                        <i class="fas fa-mug-hot"></i>
+                    </div>
+                    <h3 class="counter-value"><span class="counter" data-target="12580">0</span></h3>
+                    <p class="counter-label">Compostable Cups Saved</p>
+                </div>
+                
+                <div class="counter-item">
+                    <div class="counter-icon">
+                        <i class="fas fa-solar-panel"></i>
+                    </div>
+                    <h3 class="counter-value"><span class="counter" data-target="85">0</span>%</h3>
+                    <p class="counter-label">Solar Powered</p>
+                </div>
+                
+                <div class="counter-item">
+                    <div class="counter-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3 class="counter-value"><span class="counter" data-target="98">0</span>%</h3>
+                    <p class="counter-label">Local Ingredients</p>
+                </div>
+                
+                <div class="counter-item">
+                    <div class="counter-icon">
+                        <i class="fas fa-hand-holding-heart"></i>
+                    </div>
+                    <h3 class="counter-value">$<span class="counter" data-target="12500">0</span></h3>
+                    <p class="counter-label">Donated to Environmental Causes</p>
+                </div>
+            </div>
+            
+            <div class="sustainability-features">
+                <h3 class="features-title">Our Green Initiatives</h3>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-recycle"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4 class="feature-title">Zero Waste Program</h4>
+                            <p class="feature-description">We've eliminated single-use plastics and implemented comprehensive composting and recycling systems.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4 class="feature-title">Plant-Based Menu</h4>
+                            <p class="feature-description">Our entirely plant-based menu significantly reduces our carbon footprint and water usage.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4 class="feature-title">Water Conservation</h4>
+                            <p class="feature-description">We use low-flow fixtures and collect rainwater for our garden and cleaning needs.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-bicycle"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4 class="feature-title">Bike-Friendly</h4>
+                            <p class="feature-description">We offer discounts to customers who arrive by bike and provide secure bike parking.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="py-16 bg-light">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title">Our Space</h2>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1171&q=80" alt="Cafe Interior">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1171&q=80" alt="Coffee Preparation">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Coffee Art">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Cafe Exterior">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Pastries">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+                
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1463797221720-6c5fcf498ef5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Outdoor Seating" onerror="this.src='https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80'">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <p class="section-subtitle">Hear from businesses that have transformed their operations with our platform</p>
+            
+            <div class="testimonials-container">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"The best oat latte I've ever had! Love their commitment to sustainability. The atmosphere is perfect for getting work done or catching up with friends."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80" alt="Sarah Johnson">
+                        <div>
+                            <h4>Sarah Johnson</h4>
+                            <p>Regular Customer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"As a vegan, it's refreshing to find a cafe where I can order anything on the menu. The avocado toast is incredible, and I appreciate their eco-friendly practices."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80" alt="Michael Chen">
+                        <div>
+                            <h4>Michael Chen</h4>
+                            <p>Food Blogger</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p>"I stop by GreenSip every morning before work. Their coffee is exceptional, and I feel good supporting a business that cares about the planet."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=687&q=80" alt="Jessica Williams">
+                        <div>
+                            <h4>Jessica Williams</h4>
+                            <p>Local Artist</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-light">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title">Visit Us</h2>
+            <p class="section-subtitle">We'd love to hear from you</p>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3 class="contact-info-title">Hours & Location</h3>
+                    <div class="contact-info-card">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4 class="contact-item-title">Address</h4>
+                                <p class="contact-item-text">123 Eco Avenue, Greenville, CA 90210</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4 class="contact-item-title">Hours</h4>
+                                <div class="hours-list">
+                                    <div class="hour-item">
+                                        <span class="hour-days">Monday - Friday</span>
+                                        <span class="hour-times">7:00 AM - 8:00 PM</span>
+                                    </div>
+                                    <div class="hour-item">
+                                        <span class="hour-days">Saturday - Sunday</span>
+                                        <span class="hour-times">8:00 AM - 6:00 PM</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4 class="contact-item-title">Contact</h4>
+                                <p class="contact-item-text">(555) 123-4567</p>
+                                <p class="contact-item-text">hello@greensipcafe.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form-container">
+                    <h3 class="contact-form-title">Send a Message</h3>
+                    <div class="contact-form-card">
+                        <form id="contact-form">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" class="form-input">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" class="form-input">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" rows="4" class="form-input"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary w-full">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3 class="footer-heading">GreenSip Cafe</h3>
+                    <p class="footer-text">Serving sustainably sourced coffee and plant-based cuisine in an eco-conscious environment.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4 class="footer-subheading">Quick Links</h4>
+                    <ul>
+                        <li><a href="#" class="footer-link">Home</a></li>
+                        <li><a href="#menu" class="footer-link">Menu</a></li>
+                        <li><a href="#about" class="footer-link">About</a></li>
+                        <li><a href="#sustainability" class="footer-link">Sustainability</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4 class="footer-subheading">Connect</h4>
+                    <ul>
+                        <li><a href="#" class="footer-link">Careers</a></li>
+                        <li><a href="#" class="footer-link">Gift Cards</a></li>
+                        <li><a href="#" class="footer-link">Events</a></li>
+                        <li><a href="#contact" class="footer-link">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-social">
+                    <h4 class="footer-subheading">Follow Us</h4>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-icon">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="newsletter">
+                        <p class="newsletter-text">Subscribe to our newsletter:</p>
+                        <div class="newsletter-form">
+                            <input type="email" placeholder="Your email" class="newsletter-input">
+                            <button class="newsletter-btn">
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 GreenSip Cafe. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="overlay" class="overlay"></div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu">
+        <div class="mobile-menu-header">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
+                    <i class="fas fa-leaf text-white"></i>
+                </div>
+                <span class="text-xl font-bold text-dark">GreenSip Cafe</span>
+            </div>
+            <button id="close-mobile-menu">
+                <i class="fas fa-times text-xl text-dark"></i>
+            </button>
+        </div>
+        <div class="mobile-menu-content">
+            <a href="#" class="mobile-menu-link">Home</a>
+            <a href="#menu" class="mobile-menu-link">Menu</a>
+            <a href="#about" class="mobile-menu-link">About</a>
+            <a href="#sustainability" class="mobile-menu-link">Sustainability</a>
+            <a href="#contact" class="mobile-menu-link">Contact</a>
+            <button class="mobile-menu-btn">
+                Reserve Table
+            </button>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-to-top" class="scroll-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- External JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+</html>
